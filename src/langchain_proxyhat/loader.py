@@ -9,7 +9,7 @@ from langchain_core.document_loaders import BaseLoader
 from langchain_core.documents import Document
 from proxyhat import build_connection_url
 
-from langchain_proxyhat._resolve import resolve_credentials
+from langchain_proxyhat._resolve import require_region_for_city, resolve_credentials
 
 
 class ProxyHatLoader(BaseLoader):
@@ -74,6 +74,7 @@ class ProxyHatLoader(BaseLoader):
         return sticky is not None and sticky is not False
 
     def _build_proxy_url(self) -> str:
+        require_region_for_city(self.targeting.get("region"), self.targeting.get("city"))
         kwargs = {key: value for key, value in self.targeting.items() if value is not None}
         return build_connection_url(
             username=self._username,
