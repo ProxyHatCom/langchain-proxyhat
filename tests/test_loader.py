@@ -36,7 +36,7 @@ class TestProxyUrl:
     def test_socks5_protocol(self, fake_client):
         loader = make_loader(urls="https://example.com", protocol="socks5")
         loader.load()
-        assert fake_client.proxies()[0].startswith("socks5://")
+        assert fake_client.proxies()[0].startswith("socks5h://")
         assert ":1080" in fake_client.proxies()[0]
 
 

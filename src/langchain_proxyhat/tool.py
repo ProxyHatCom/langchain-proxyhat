@@ -9,7 +9,7 @@ from langchain_core.tools import BaseTool
 from proxyhat import build_connection_url
 from pydantic import BaseModel, Field, PrivateAttr
 
-from langchain_proxyhat._resolve import resolve_credentials
+from langchain_proxyhat._resolve import require_region_for_city, resolve_credentials
 
 
 class _FetchInput(BaseModel):
@@ -80,6 +80,7 @@ class ProxyHatFetchTool(BaseTool):
             "sticky": self.sticky,
             "filter": self.filter,
         }
+        require_region_for_city(self.region, self.city)
         kwargs = {key: value for key, value in targeting.items() if value is not None}
         return build_connection_url(username=username, password=password, protocol=self.protocol, **kwargs)
 

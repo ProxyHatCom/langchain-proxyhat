@@ -13,7 +13,7 @@ Read the web in [LangChain](https://python.langchain.com) through [ProxyHat](htt
 
 ## Why
 
-LLM pipelines that read the open web from datacenter IPs get blocked, rate-limited, and served bot-detection pages instead of content. This package routes LangChain's web reads through ProxyHat's residential IPs (50M+ across 148+ countries) — a fresh IP per page by default, or one pinned IP for a whole multi-page load. Two first-class LangChain components:
+LLM pipelines that read the open web from datacenter IPs get blocked, rate-limited, and served bot-detection pages instead of content. This package routes LangChain's web reads through ProxyHat's residential IPs (50M+ across 195+ countries) — a fresh IP per page by default, or one pinned IP for a whole multi-page load. Two first-class LangChain components:
 
 - **`ProxyHatLoader`** — a `BaseLoader` that fetches URLs and yields `Document` objects for RAG, indexing, or summarization.
 - **`ProxyHatFetchTool`** — a `BaseTool` that lets an agent fetch a page's text from a residential IP.
@@ -82,7 +82,7 @@ ProxyHatLoader(
     api_key="ph_your_api_key",
     country="us",        # ISO code or "any" (default)
     region="california",
-    city="new_york",
+    city="los_angeles",
     filter="high",       # AI IP-quality tier
     sticky="30m",        # keep one IP across the whole load; omit for rotating
     protocol="http",     # or "socks5"
@@ -98,6 +98,14 @@ By default the loader is **rotating**: each page is fetched over a new connectio
 Both components resolve your gateway credentials once (via the official [`proxyhat`](https://pypi.org/project/proxyhat/) SDK — an API key auto-picks an active sub-user, or you supply `username`/`password` directly), then build a ProxyHat gateway connection URL with the SDK's targeting grammar and fetch through it with [`httpx`](https://www.python-httpx.org/). Rotating loads reuse a stable username so the gateway rotates the IP per connection; sticky loads reuse one session id so every request exits from the same IP.
 
 Publishing to the [LangChain integrations registry](https://python.langchain.com/docs/integrations/providers/) is a planned follow-up.
+
+## Parallel use
+
+The loader and tool rotate by default (a fresh IP per request), which is what you want at volume. If you set `sticky=...`, remember a sticky `sid` pins one exit IP and saturates at roughly 4-5 parallel tunnels: give each parallel worker its own loader/tool instance instead of sharing one.
+
+## Docs
+
+Full gateway reference (username grammar, ports, sticky vs rotating, city needs region): <https://docs.proxyhat.com/connecting>. Agent-oriented notes: [AGENTS.md](AGENTS.md).
 
 ## License
 
