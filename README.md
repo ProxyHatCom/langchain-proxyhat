@@ -13,7 +13,7 @@ Read the web in [LangChain](https://python.langchain.com) through [ProxyHat](htt
 
 ## Why
 
-LLM pipelines that read the open web from datacenter IPs get blocked, rate-limited, and served bot-detection pages instead of content. This package routes LangChain's web reads through ProxyHat's residential IPs (50M+ across 195+ countries) — a fresh IP per page by default, or one pinned IP for a whole multi-page load. Two first-class LangChain components:
+LLM pipelines that read the open web from datacenter IPs get blocked, rate-limited, and served bot-detection pages instead of content. This package routes LangChain's web reads through ProxyHat's residential IPs (50M+ across 150+ countries) — a fresh IP per page by default, or one pinned IP for a whole multi-page load. Two first-class LangChain components:
 
 - **`ProxyHatLoader`** — a `BaseLoader` that fetches URLs and yields `Document` objects for RAG, indexing, or summarization.
 - **`ProxyHatFetchTool`** — a `BaseTool` that lets an agent fetch a page's text from a residential IP.
