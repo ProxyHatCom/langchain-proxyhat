@@ -97,7 +97,7 @@ By default the loader is **rotating**: each page is fetched over a new connectio
 
 Both components resolve your gateway credentials once (via the official [`proxyhat`](https://pypi.org/project/proxyhat/) SDK — an API key auto-picks an active sub-user, or you supply `username`/`password` directly), then build a ProxyHat gateway connection URL with the SDK's targeting grammar and fetch through it with [`httpx`](https://www.python-httpx.org/). Rotating loads reuse a stable username so the gateway rotates the IP per connection; sticky loads reuse one session id so every request exits from the same IP.
 
-Publishing to the [LangChain integrations registry](https://python.langchain.com/docs/integrations/providers/) is a planned follow-up.
+Listed in the [LangChain integrations docs](https://docs.langchain.com/oss/python/integrations/document_loaders).
 
 ## Parallel use
 
